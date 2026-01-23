@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(supabase db push:*)",
+      "Bash(npm run dev:*)",
+      "Bash(cat:*)"
+    ]
+  }
+}

@@ -1,0 +1,268 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Cyber-Luxe Color System */
+    --midnight-glass: #0A0A0A;
+    --electric-naira: #00FF88;
+    --creator-purple: #8B5CF6;
+    --deep-purple: #6B21A8;
+    --indigo-primary: #6366F1;
+
+    /* Glass Effects */
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+  }
+
+  body {
+    @apply bg-[#0A0A0A] text-white;
+    font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  table, .data-text {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  /* Glass Morphism Effects */
+  .glass {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl;
+  }
+
+  .glass-hover {
+    @apply glass hover:bg-white/10 hover:scale-[1.02] transition-all duration-300;
+  }
+
+  /* Neon Effects */
+  .neon-green {
+    @apply text-[#00FF88];
+    text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+  }
+
+  .neon-purple {
+    @apply text-[#8B5CF6];
+    text-shadow: 0 0 8px rgba(139, 92, 246, 0.5);
+  }
+
+  /* Gradient Text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-400 to-blue-500;
+  }
+
+  .gradient-naira {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#00FF88] to-[#00D4AA];
+  }
+
+  /* Wallet Breathing Effect */
+  .wallet-pulse {
+    animation: wallet-breathe 3s ease-in-out infinite;
+  }
+
+  @keyframes wallet-breathe {
+    0%, 100% {
+      box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 40px rgba(0, 255, 136, 0.6);
+    }
+  }
+
+  /* Naira Pulse Animation */
+  .naira-pulse {
+    animation: naira-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes naira-glow {
+    0%, 100% {
+      text-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+    }
+    50% {
+      text-shadow: 0 0 16px rgba(0, 255, 136, 0.8), 0 0 24px rgba(0, 255, 136, 0.4);
+    }
+  }
+
+  /* Quest Card */
+  .quest-card {
+    @apply glass-hover relative overflow-hidden;
+    aspect-ratio: 16 / 9;
+  }
+
+  .quest-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-purple-600/20 to-blue-600/20 opacity-0;
+    transition: opacity 0.3s;
+  }
+
+  .quest-card:hover::before {
+    @apply opacity-100;
+  }
+
+  /* CPM Badge */
+  .cpm-badge {
+    @apply absolute top-4 right-4 px-3 py-1.5 rounded-lg text-sm font-semibold;
+    @apply bg-[#00FF88]/20 border border-[#00FF88]/40 text-[#00FF88];
+    @apply backdrop-blur-md;
+  }
+
+  /* Progress Bar Neon */
+  .progress-neon {
+    @apply h-1 rounded-full bg-gradient-to-r from-[#00FF88] to-[#00D4AA];
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+  }
+
+  /* Button Styles */
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold;
+    @apply bg-gradient-to-r from-[#00FF88] to-[#00D4AA];
+    @apply text-[#0A0A0A] hover:scale-105 transition-all duration-300;
+    box-shadow: 0 4px 20px rgba(0, 255, 136, 0.3);
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-semibold;
+    @apply bg-gradient-to-r from-purple-600 to-blue-600;
+    @apply text-white hover:scale-105 transition-all duration-300;
+    box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+  }
+
+  .btn-glass {
+    @apply glass px-6 py-3 rounded-xl font-semibold;
+    @apply hover:bg-white/15 transition-all duration-300;
+  }
+
+  /* Tier Badges */
+  .tier-bronze {
+    @apply bg-gradient-to-r from-orange-400 to-orange-600 text-white;
+  }
+
+  .tier-silver {
+    @apply bg-gradient-to-r from-gray-300 to-gray-500 text-gray-900;
+  }
+
+  .tier-gold {
+    @apply bg-gradient-to-r from-yellow-400 to-yellow-600 text-gray-900;
+  }
+
+  .tier-platinum {
+    @apply bg-gradient-to-r from-purple-400 to-purple-600 text-white;
+  }
+
+  .tier-diamond {
+    @apply bg-gradient-to-r from-cyan-400 to-blue-600 text-white;
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+  }
+
+  /* Confetti Animation */
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(-100vh) rotate(0deg);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  .confetti {
+    animation: confetti-fall 3s ease-out forwards;
+  }
+
+  /* Scrolling Marquee */
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Kinetic Typography */
+  .kinetic-text {
+    @apply font-bold tracking-tight;
+    animation: kinetic-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes kinetic-pulse {
+    0%, 100% {
+      letter-spacing: -0.02em;
+    }
+    50% {
+      letter-spacing: 0.02em;
+    }
+  }
+
+  /* Gold Campaign Tint */
+  .campaign-gold {
+    @apply bg-gradient-to-br from-yellow-900/20 to-amber-900/20;
+    border-color: rgba(251, 191, 36, 0.3);
+  }
+
+  /* Receipt Card */
+  .receipt-card {
+    @apply glass p-8 max-w-sm mx-auto;
+    box-shadow: 0 20px 60px rgba(0, 255, 136, 0.2);
+  }
+
+  /* Bank Logo Grid */
+  .bank-grid {
+    @apply grid grid-cols-3 gap-4;
+  }
+
+  .bank-logo {
+    @apply glass-hover p-6 flex items-center justify-center cursor-pointer;
+  }
+
+  /* Stat Ring */
+  .stat-ring {
+    @apply relative flex items-center justify-center w-28 h-28 rounded-full;
+  }
+
+  .stat-ring-inner {
+    @apply absolute inset-2 rounded-full bg-[#0A0A0A] flex flex-col items-center justify-center;
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .text-shadow-neon {
+    text-shadow: 0 0 8px currentColor;
+  }
+
+  .border-neon {
+    border-color: rgba(0, 255, 136, 0.4);
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.2);
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
