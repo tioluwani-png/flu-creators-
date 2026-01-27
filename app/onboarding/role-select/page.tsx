@@ -26,11 +26,9 @@ export default function RoleSelectPage() {
           console.log('[Role Select] User has role, redirecting to:', result.redirectPath)
           router.push(result.redirectPath)
         } else if (!result.hasRole && result.redirectPath === '/auth/login') {
-          // Not authenticated, redirect to login
-          //console.log('[Role Select] Not authenticated, redirecting to login')
-          //router.push('/auth/login')
-          console.log('[Role Select] User has role, redirecting to:', result.redirectPath)
-          router.push(result.redirectPath)
+          //Not authenticated, redirect to login
+          console.log('[Role Select] Not authenticated, redirecting to login')
+          router.push('/auth/login')
         } else {
           // No role, show role selection
           console.log('[Role Select] No role found, showing role selection')
@@ -167,11 +165,10 @@ export default function RoleSelectPage() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 onClick={() => setSelectedRole(role.id)}
-                className={`relative p-8 rounded-2xl border-2 transition-all text-left ${
-                  selectedRole === role.id
-                    ? 'border-[#00FF88] bg-[#00FF88]/10 shadow-lg ring-4 ring-[#00FF88]/30 scale-105'
-                    : 'border-white/20 hover:border-white/40 hover:bg-white/5'
-                }`}
+                className={`relative p-8 rounded-2xl border-2 transition-all text-left ${selectedRole === role.id
+                  ? 'border-[#00FF88] bg-[#00FF88]/10 shadow-lg ring-4 ring-[#00FF88]/30 scale-105'
+                  : 'border-white/20 hover:border-white/40 hover:bg-white/5'
+                  }`}
               >
                 {/* Selected Indicator */}
                 {selectedRole === role.id && (

@@ -17,18 +17,12 @@ export async function checkUserRole(): Promise<RoleCheckResult> {
   const supabase = createBrowserClient()
 
   try {
-    // Get current user
-    
 
+    // Get current user
     const { data: { user }, error: userError } = await supabase.auth.getUser()
 
-    return {
-      hasRole: false,
-      role: null,
-      needsRoleSelection: true,
-      redirectPath: '/onboarding/role-select'
-    }
     if (userError || !user) {
+
       return {
         hasRole: false,
         role: null,
