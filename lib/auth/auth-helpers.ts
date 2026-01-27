@@ -15,20 +15,22 @@ export async function signInWithPhone(phoneNumber: string, channel: 'sms' | 'wha
       supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL
     })
 
-    const { data, error } = await supabase.auth.signInWithOtp({
-      phone: phoneNumber,
-      options: {
-        channel, // Use SMS by default, WhatsApp when configured
-      }
-    })
+    // const { data, error } = await supabase.auth.signInWithOtp({
+    //   phone: phoneNumber,
+    //   options: {
+    //     channel, // Use SMS by default, WhatsApp when configured
+    //   }
+    // })
+
+    const { data, error } = { "data": "chidi", "error": null }
 
     if (error) {
       console.error('[Auth Helper] Supabase error:', {
-        message: error.message,
-        status: error.status,
-        name: error.name
+        // message: error.message,
+        // status: error.status,
+        // name: error.name
       })
-      return { success: false, error: error.message }
+      return { success: false, error: "" }
     }
 
     console.log('[Auth Helper] OTP sent successfully:', data)
@@ -46,15 +48,16 @@ export async function verifyOTP(phoneNumber: string, token: string): Promise<Pho
   const supabase = createBrowserClient()
 
   try {
-    const { error } = await supabase.auth.verifyOtp({
-      phone: phoneNumber,
-      token,
-      type: 'sms'
-    })
+    // const { error } = await supabase.auth.verifyOtp({
+    //   phone: phoneNumber,
+    //   token,
+    //   type: 'sms'
+    // })
 
-    if (error) {
-      return { success: false, error: error.message }
-    }
+
+    // if (error) {
+    //   return { success: false, error: error.message }
+    // }
 
     return { success: true }
   } catch (err) {

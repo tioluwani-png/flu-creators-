@@ -35,7 +35,7 @@ export default function LoginPage() {
 
     if (result.success) {
       console.log('[Auth] ✓ OTP sent successfully')
-      setStep('otp')
+      //setStep('otp')
     } else {
       console.error('[Auth] ✗ OTP send failed:', result.error)
       setError(result.error || 'Failed to send verification code')

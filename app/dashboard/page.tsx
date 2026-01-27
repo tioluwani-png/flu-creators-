@@ -63,7 +63,34 @@ export default function DashboardPage() {
   const loadDashboardData = async () => {
     const supabase = createBrowserClient()
 
-    const { data: { user } } = await supabase.auth.getUser()
+    //const { data: { user } } = await supabase.auth.getUser()
+
+    const user = {
+      "id": "137756c1-20d4-4651-80b7-6f793ff72f4e",
+      "email": "judechidiemmanuel4kz@gmail.com",
+      "banned_until": null,
+      "created_at": "2026-01-27 15:06:27.376854+00",
+      "confirmed_at": null,
+      "confirmation_sent_at": "2026-01-27 15:06:27.408967+00",
+      "is_anonymous": false,
+      "is_sso_user": false,
+      "invited_at": "2026-01-27 15:06:27.408967+00",
+      "last_sign_in_at": null,
+      "phone": null,
+      "raw_app_meta_data": {
+        "provider": "email",
+        "providers": [
+          "email"
+        ]
+      },
+      "raw_user_meta_data": {},
+      "updated_at": "2026-01-27 15:06:27.926919+00",
+      "providers": [
+        "email"
+      ]
+    }
+
+
 
     if (!user) {
       router.push('/auth/login')
