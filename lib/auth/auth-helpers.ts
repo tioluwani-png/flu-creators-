@@ -46,15 +46,26 @@ export async function verifyOTP(phoneNumber: string, token: string): Promise<Pho
   const supabase = createBrowserClient()
 
   try {
-    const { error } = await supabase.auth.verifyOtp({
+    const { data, error } = await supabase.auth.verifyOtp({
       phone: phoneNumber,
       token,
       type: 'sms'
     })
 
+    console.log('verifyOtp session:', data?.session)
+    console.log('[Auth Helper] Verify OTP Response:', {
+      hasSession: !!data?.session,
+      hasUser: !!data?.user,
+      error
+    })
+
     if (error) {
       return { success: false, error: error.message }
     }
+
+    // Double check session is set
+    const { data: sessionData } = await supabase.auth.getSession()
+    console.log('[Auth Helper] Immediate Session Check:', !!sessionData.session)
 
     return { success: true }
   } catch (err) {

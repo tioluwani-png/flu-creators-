@@ -56,6 +56,11 @@ export default function LoginPage() {
       if (result.success) {
         console.log('[Auth] ✓ OTP verified successfully')
 
+        // Debug: Check if we have a session
+        const supabase = createBrowserClient()
+        const { data: { session } } = await supabase.auth.getSession()
+        console.log('[LoginPage] Post-verify session check:', session ? 'Active Session' : 'No Session')
+
         // Always redirect to role selection for new users
         // The role selection page will handle checking if user already has a role
         console.log('[Auth] Redirecting to role selection...')

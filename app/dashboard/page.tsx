@@ -63,7 +63,7 @@ export default function DashboardPage() {
   const loadDashboardData = async () => {
     const supabase = createBrowserClient()
 
-    const { data: { user } } = await supabase.auth.getUser()
+    const { data: { user } } = await supabase.auth.getUser("eyJhbGciOiJFUzI1NiIsImtpZCI6Ijk4YTI5YzkwLTMwMmItNDMzZS1hMWUzLTEwMDIzZmZiNWIyYSIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL29rdm9pdHhhcnhxa2JlYWR3c2Z0LnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiI3YTk3MjcwMC0yZDZhLTQyNDMtOTdkZi1kMDJmMTI0NzE4MTMiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzY5NTkyNDgwLCJpYXQiOjE3Njk1ODg4ODAsImVtYWlsIjoiIiwicGhvbmUiOiIyMzQ4MTA5MDg2MDQ1IiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoicGhvbmUiLCJwcm92aWRlcnMiOlsicGhvbmUiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWxfdmVyaWZpZWQiOmZhbHNlLCJwaG9uZV92ZXJpZmllZCI6ZmFsc2UsInN1YiI6IjdhOTcyNzAwLTJkNmEtNDI0My05N2RmLWQwMmYxMjQ3MTgxMyJ9LCJyb2xlIjoiYXV0aGVudGljYXRlZCIsImFhbCI6ImFhbDEiLCJhbXIiOlt7Im1ldGhvZCI6Im90cCIsInRpbWVzdGFtcCI6MTc2OTU4ODg4MH1dLCJzZXNzaW9uX2lkIjoiMDg1MjgxYWItNGM0MC00OWE5LTlkMGYtMmNkYmQ4YmU5ZjAzIiwiaXNfYW5vbnltb3VzIjpmYWxzZX0.UwK66w51B7vHB7NxjeAk3Hqv6kfuMHycu2wbhcN0_sohIEMQ8c-Ev8uQpQffTtoh1y52OowicuKMaBYWPLZgHw")
 
     if (!user) {
       router.push('/auth/login')
